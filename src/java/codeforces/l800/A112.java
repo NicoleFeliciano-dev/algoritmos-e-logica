@@ -1,4 +1,4 @@
-package java.codeforces.l800;
+package codeforces.l800;
 
 import java.util.Scanner;
 
