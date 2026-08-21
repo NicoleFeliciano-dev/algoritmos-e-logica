@@ -45,3 +45,6 @@ for i in range(n):
 
     print(operacoes)
     print(lista_alteracoes)
+
+
+
