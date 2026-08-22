@@ -12,29 +12,30 @@ for i in range(t):
     n = int(partes[0])
     k = int(partes[1])
 
-    dp = [[False] * (n + 1) for _ in range(k + 1)]
-    dp[0][0] = 0
+    maiorBin = 0
+    custo = 1
 
-    for j in range(k):
+    while n > 0:
+        quantidadePossivel = n / custo 
+        quantidade = 0
 
-        for soma in range(n + 1):
-            somaBinaria = contarValor(soma)
+        if quantidadePossivel > k:
+            quantidade = k
+        else:
+            quantidade = quantidadePossivel
 
-            if not dp[j][somaBinaria]:
-                continue
+        maiorBin += quantidade
 
-            for valor in range(n + 1):
-                valorBinario = contarValor(valor)
-                if soma + valor <= n:
-                    dp[j + 1][soma + valor] = contarValor
+        n -= quantidade * custo
+        custo *= 2
 
-    resposta = 0
+    print(int(maiorBin))
 
-    for soma in range(n, -1, -1):
-        if dp[k][soma]:
-            resposta = soma
-            break
+    
 
-    print(resposta)
+        
+
+
+    
 
 
